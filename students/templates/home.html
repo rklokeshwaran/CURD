@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student management system</title>
+    </head>
+    <body>
+        <h2>Student CRUD Application</h2>
+        <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Student name" required>
+    <button type="submit">Add Student</button>
+</form>
+<hr>
+{% for student in students %}
+    <p>
+        <table>
+            
+        {{ student.name }}
+        <a href="{% url 'edit' student.id %}">Edit</a>
+        <form method="POST" action="{% url 'delete' student.id %}"
+              style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </p></table>
+{% empty %}
+    <p>No students found.</p>
+{% endfor %}
+    </body>
+</html>
